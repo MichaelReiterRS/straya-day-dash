@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="theme-color" content="#0b3d91" />
+  <meta name="description" content="Straya Day Dash — a sunny backyard platformer. Grab the snags, dodge the bin chook, and get to the barbie." />
+  <meta property="og:title" content="Straya Day Dash" />
+  <meta property="og:image" content="/og.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <title>Straya Day Dash</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/game.css" />
+</head>
+<body>
+  <div id="stage">
+    <canvas id="game" width="960" height="540" aria-label="Straya Day Dash game canvas"></canvas>
+
+    <div id="load-ui" class="overlay">
+      <div class="panel small-panel">
+        <p class="eyebrow">Hang on a tick</p>
+        <h2>Chuckin' snags on</h2>
+        <p class="tagline" id="load-tip">Tip: Don't let the bin chook nick your snag.</p>
+      </div>
+    </div>
+
+    <div id="title-ui" class="overlay hidden">
+      <div class="speech left" id="speech-roo">G'day mate!</div>
+      <div class="speech right" id="speech-koala">Arvo's lookin' sunny</div>
+      <div class="panel title-panel">
+        <p class="eyebrow">Backyard barbie dash</p>
+        <h1>Straya Day Dash</h1>
+        <p class="tagline">Hoof it through the yard, fill the esky, and don't get swooped.</p>
+        <div class="pick-row" role="group" aria-label="Pick your mate">
+          <button type="button" class="pick selected" data-char="roo" id="pick-roo">
+            <span class="pick-name">Roo</span>
+            <span class="pick-note">Bonza big hops</span>
+          </button>
+          <button type="button" class="pick" data-char="koala" id="pick-koala">
+            <span class="pick-name">Koala</span>
+            <span class="pick-note">Double bounce</span>
+          </button>
+        </div>
+        <button type="button" class="btn primary" id="btn-start">Righto, let's go!</button>
+        <p class="hint" id="title-tip">Tip: Slip, slop, slap — grab the sunscreen.</p>
+        <p class="hint subtle">Phone: hold a thumb on move and tap jump. Desktop: arrows or WASD, Space to hop.</p>
+      </div>
+    </div>
+
+    <div id="hud" class="hud hidden" aria-live="polite">
+      <div class="hud-hearts" id="hud-hearts" aria-label="Lives"></div>
+      <div class="hud-score" id="hud-score">Score 0</div>
+      <div class="hud-items">
+        <span><b>Snags</b> <i id="hud-snag">0</i></span>
+        <span><b>Dimmies</b> <i id="hud-dimmie">0</i></span>
+        <span><b>Tinnies</b> <i id="hud-drink">0</i></span>
+        <span><b>Camp chairs</b> <i id="hud-chair">0</i></span>
+      </div>
+      <div class="hud-shield hidden" id="hud-shield">Slipped, slopped, slapped</div>
+    </div>
+
+    <div id="pause-ui" class="overlay hidden">
+      <div class="panel small-panel">
+        <h2>Smoko</h2>
+        <p class="tagline">Have a breather, then get back into it.</p>
+        <button type="button" class="btn primary" id="btn-resume">Back into it</button>
+        <button type="button" class="btn" id="btn-quit">Nick off to the start</button>
+      </div>
+    </div>
+
+    <div id="over-ui" class="overlay hidden">
+      <div class="panel small-panel">
+        <h2>Stone the flamin' crows!</h2>
+        <p id="over-copy">The yard got the better of ya. Shake it off, legend.</p>
+        <button type="button" class="btn primary" id="btn-retry">Have another crack</button>
+        <button type="button" class="btn" id="btn-over-title">Back to the barbie start</button>
+      </div>
+    </div>
+
+    <div id="win-ui" class="overlay hidden">
+      <div class="speech left" id="speech-win-a">You little ripper!</div>
+      <div class="speech right" id="speech-win-b">Grab us a coldie, ya legend</div>
+      <div class="panel win-panel">
+        <p class="eyebrow">Made it to the barbie</p>
+        <h2>Bonza! You little ripper!</h2>
+        <p class="tagline">Snags are sizzlin', chairs are out, and the esky is icy.</p>
+        <ul class="totals" id="win-totals"></ul>
+        <p class="scoreline" id="win-score"></p>
+        <button type="button" class="btn primary" id="btn-again">Have another crack</button>
+        <button type="button" class="btn" id="btn-win-title">Back to the start</button>
+      </div>
+    </div>
+
+    <div id="touch" class="touch hidden" aria-hidden="true">
+      <div class="touch-left">
+        <button type="button" class="pad" id="btn-left" aria-label="Move left">◀</button>
+        <button type="button" class="pad" id="btn-right" aria-label="Move right">▶</button>
+      </div>
+      <button type="button" class="pad jump" id="btn-jump" aria-label="Jump">HOP</button>
+    </div>
+
+    <button type="button" id="btn-pause" class="icon-btn hidden" aria-label="Pause">❚❚</button>
+    <button type="button" id="btn-mute" class="icon-btn mute" aria-label="Mute sound">♪</button>
+
+    <div id="rotate" class="rotate hidden">
+      <div class="panel small-panel">
+        <h2>Oi, turn ya phone sideways</h2>
+        <p>Straya Day Dash is a landscape yarn. Spin it round and you're right.</p>
+        <button type="button" class="btn primary" id="btn-anyway">Play anyway</button>
+      </div>
+    </div>
+  </div>
+  <script src="js/game.js"></script>
+</body>
+</html>
