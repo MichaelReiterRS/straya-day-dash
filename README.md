@@ -18,3 +18,5 @@ python3 -m http.server 8000 --bind 127.0.0.1
 Hold hop for a bigger bounce. The koala can hop again in the air.
 
 Art is drawn in code. No backend.
+
+The repo root is ready for GitHub Pages: `index.html` on `main`, with `.nojekyll`. After Pages is switched on from `main` and `/ (root)`, the game is at https://michaelreiterrs.github.io/straya-day-dash/.

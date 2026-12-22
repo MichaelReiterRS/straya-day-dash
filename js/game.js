@@ -115,6 +115,12 @@
     return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
   }
 
+  function foeBox(e) {
+    if (e.kind === "magpie") return { x: e.x + 10, y: e.y + 8, w: e.w - 20, h: e.h - 14 };
+    if (e.kind === "mozzie") return { x: e.x + 5, y: e.y + 4, w: e.w - 10, h: e.h - 8 };
+    return e;
+  }
+
   function cheer() {
     let pick = CHEERS[Math.floor(Math.random() * CHEERS.length)];
     if (pick === lastCheer) pick = CHEERS[(CHEERS.indexOf(pick) + 3) % CHEERS.length];
@@ -713,9 +719,9 @@
           hurt("ibis", "Bin chicken about!");
         }
       } else if (e.kind === "mozzie") {
-        hurt("mozzie", "Bloody mozzies!");
+        if (aabb(p, foeBox(e))) hurt("mozzie", "Bloody mozzies!");
       } else if (e.kind === "magpie") {
-        hurt("magpie", "Swoopin' season!");
+        if (aabb(p, foeBox(e))) hurt("magpie", "Swoopin' season!");
       } else if (e.kind === "cricket") {
         hurt("cricket", "Howzat!");
       }
